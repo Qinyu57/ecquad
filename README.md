@@ -151,12 +151,3 @@ The score out of 100 is scaled to the extra credit points on offer.
 
 Bonus (up to 5 points): do both import options and compare their errors, or digitize the photo with a pixel tool such as WebPlotDigitizer and compare it with the AI result.
 
-## Integrity and AI-use policy
-
-This problem allows AI for one step only: reading numbers off your photograph (Option B). You write the R code, the fit, and the reflection yourself. Do not use AI to write the vignette text or to generate the analysis.
-
-To make that checkable:
-
-- The photo must show handwritten axes, points, and the fitted curve on real graph paper.
-- The vignette ends with a short "AI use" section stating which tool read your photo, the final prompt, and whether you used any other AI help.
-
