@@ -17,10 +17,10 @@ library(ecquad)
 ## 1. Design
 
 ```{r design}
-beta  <- c(2, -0.8, 0.2)           # YOUR non-zero coefficients
+beta  <- c(2, -0.8, 0.2)           # REPLACE WITH YOUR non-zero coefficients
 x     <- seq(-7.5, 7, by = 0.5)    # 30 x values (a grid is easier to plot)
-sigma <- 1                         # assigned by the instructor
-seed  <- 987654                    # assigned by the instructor
+sigma <- 2.[nn]                         # nn are digits of month of birth 05 = May
+seed  <- 987654                    # use your birthday [mmdd]
 chk <- check_design(beta, x, sigma, ylim = c(0, 22))
 ```
 
