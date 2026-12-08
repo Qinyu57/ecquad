@@ -134,7 +134,9 @@ devtools::document(); devtools::check(); devtools::build_vignettes()
 
 ## Grading rubric
 
-The score out of 100 is scaled to the extra credit points on offer.
+The score out of 100 is scaled to the extra credit points on offer.  A score of
+100 would likely add 10 points to the midterm 2 grade, but some rescaling may
+lead to additional credit for very low midterm 2 scores.
 
 | Component | Points | Full credit means |
 | --- | --- | --- |
