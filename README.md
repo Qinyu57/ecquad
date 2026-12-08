@@ -16,7 +16,8 @@ By the end you should be able to:
 ## Logistics
 
 Work alone; your own coefficients, seed, and paper make the work yours.  Use [mmdd] (the month and day of your birthday)
-as random seed.
+as random seed.  For the error standard deviation (sigma), use 2.[nn] where [nn] is the month of your birth (e.g.,
+2.05 for May, 2.11 for November).
 
 You need graph paper, a pencil, a phone camera, and R with the packages `testthat`, `knitr`, and `rmarkdown`.
 
@@ -34,7 +35,7 @@ your vignette compiles to PDF.
 5. **Get the points back into R.** Do at least one of the two options, and the second is bonus:
    - **Option A (by hand):** read the values off your plotted points and type them into a CSV with columns `x` and `y`.
    - **Option B (AI):** photograph the paper flat and from directly above, ask an AI model to read off the y value of each point at the known x values, and save its answer as a CSV. Record the model name and your exact prompt in the vignette.
-6. **Check the import.** Run `compare_datasets()` against the R-generated `y1`. Report how many values differ by more than 0.05, the largest difference, and the RMSE. Fix transcription errors you can prove from the paper; report, do not hide, the ones you cannot.
+6. **Check the import.error standard deviation `compare_datasets()` against the R-generated `y1`. Report how many values differ by more than 0.05, the largest difference, and the RMSE. Fix transcription errors you can prove from the paper; report, do not hide, the ones you cannot.
 7. **Fit.** Fit the quadratic by least squares (`lm(y ~ x + I(x^2))`) to your imported data.
 8. **Report.** Give estimates, standard errors, and 95% confidence intervals for all three coefficients, next to your true values, and the estimate of the error standard deviation next to the assigned one.
 9. **Overlay.** Use `curve_table()` to get fitted values at integer x from -7 to 7, and draw the fitted curve on the same graph paper in a different colour. Photograph it again.
