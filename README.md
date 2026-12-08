@@ -134,9 +134,9 @@ devtools::document(); devtools::check(); devtools::build_vignettes()
 
 ## Grading rubric
 
-The score out of 100 is scaled to the extra credit points on offer.  A score of
-100 would likely add 10 points to the midterm 2 grade, but some rescaling may
-lead to additional credit for very low midterm 2 scores.
+Students who do not do this exercise lose no credit.  Students completing
+this project can recover up to a third of the points lost on midterm 2.
+The score out of 100 is scaled to the extra credit points on offer.  
 
 | Component | Points | Full credit means |
 | --- | --- | --- |
