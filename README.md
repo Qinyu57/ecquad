@@ -124,7 +124,7 @@ curve_table(res$fit, seq(-7, 7, by = 1))
 Start a fresh repo from the template with these commands:
 
 ```r
-usethis::create_from_github("vjcitn/ecquad-template", destdir = "~")
+usethis::create_from_github("vjcitn/ecquad", destdir = "~")
 usethis::use_github_action("check-standard")
 devtools::document(); devtools::check(); devtools::build_vignettes()
 ```

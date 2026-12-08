@@ -1,0 +1,68 @@
+---
+title: "Extra credit: fitting a quadratic to hand-plotted data"
+author: "Your Name"
+date: "`r Sys.Date()`"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Extra credit: fitting a quadratic to hand-plotted data}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6, fig.height = 4.5)
+library(ecquad)
+```
+
+## 1. Design
+
+```{r design}
+beta  <- c(2, -0.8, 0.2)           # YOUR non-zero coefficients
+x     <- seq(-7.5, 7, by = 0.5)    # 30 x values (a grid is easier to plot)
+sigma <- 1                         # assigned by the instructor
+seed  <- 987654                    # assigned by the instructor
+chk <- check_design(beta, x, sigma, ylim = c(0, 22))
+```
+
+## 2. Simulate
+
+```{r simulate}
+dat <- simulate_quad(beta, x, sigma, seed)
+knitr::kable(dat[, c("x", "y1")])   # the 30 (x, y) pairs to plot by hand
+```
+
+## 3. Data entry
+
+```{r import}
+## Option A: typed by hand from your paper
+## paper <- read.csv(system.file("extdata", "typed.csv", package = "ecquad"))
+## Option B: transcribed by an AI from your photo (record the tool and prompt)
+## ai <- read.csv(system.file("extdata", "ai.csv", package = "ecquad"))
+paper <- data.frame(x = dat$x, y = dat$y1)   # placeholder: replace with your import
+compare_datasets(data.frame(x = dat$x, y = dat$y1), paper)
+```
+
+## 4. Fit
+
+```{r fit}
+res <- fit_quad(transform(paper, y1 = y), "y1", beta)
+knitr::kable(res$table, digits = 3)
+res$sigma_hat
+```
+
+## 5. Overlay
+
+```{r overlay}
+plot_overlay(transform(paper, y1 = y), res$fit, beta)
+curve_table(res$fit, seq(-7, 7, by = 1))   # draw these points on your paper
+```
+
+## 6. Do the standard errors mean what we say?
+
+```{r mc, cache = TRUE}
+knitr::kable(mc_check(beta, x, sigma, nrep = 1000), digits = 3)
+```
+
+## 7. Reflection
+
+Write 150-300 words (see the assignment).
