@@ -1,8 +1,8 @@
 ---
 title: "Extra credit: fitting a quadratic to hand-plotted data"
-author: "Your Name"
+author: "Qinyu Xu"
 date: "`r Sys.Date()`"
-output: rmarkdown::html_vignette
+output: rmarkdown::pdf_document
 vignette: >
   %\VignetteIndexEntry{Extra credit: fitting a quadratic to hand-plotted data}
   %\VignetteEngine{knitr::rmarkdown}
@@ -17,10 +17,10 @@ library(ecquad)
 ## 1. Design
 
 ```{r design}
-beta  <- c(2, -0.8, 0.2)           # REPLACE WITH YOUR non-zero coefficients
-x     <- seq(-7.5, 7, by = 0.5)    # 30 x values (a grid is easier to plot)
-sigma <- 2.[nn]                         # nn are digits of month of birth 05 = May
-seed  <- 987654                    # use your birthday [mmdd]
+beta  <- c(2, -0.8, 0.2)           
+x     <- seq(-7.5, 7, by = 0.5)    
+sigma <- 2.05                      
+seed  <- 507                      
 chk <- check_design(beta, x, sigma, ylim = c(0, 22))
 ```
 
@@ -38,14 +38,14 @@ knitr::kable(dat[, c("x", "y1")])   # the 30 (x, y) pairs to plot by hand
 ## paper <- read.csv(system.file("extdata", "typed.csv", package = "ecquad"))
 ## Option B: transcribed by an AI from your photo (record the tool and prompt)
 ## ai <- read.csv(system.file("extdata", "ai.csv", package = "ecquad"))
-paper <- data.frame(x = dat$x, y = dat$y1)   # placeholder: replace with your import
+paper <- read.csv(system.file("extdata", "ai.csv", package = "ecquad"))
 compare_datasets(data.frame(x = dat$x, y = dat$y1), paper)
 ```
 
 ## 4. Fit
 
 ```{r fit}
-res <- fit_quad(transform(paper, y1 = y), "y1", beta)
+res <- fit_quad(transform(ai, y1 = y), "y1", beta)
 knitr::kable(res$table, digits = 3)
 res$sigma_hat
 ```
@@ -53,7 +53,7 @@ res$sigma_hat
 ## 5. Overlay
 
 ```{r overlay}
-plot_overlay(transform(paper, y1 = y), res$fit, beta)
+plot_overlay(transform(ai, y1 = y), res$fit, beta)
 curve_table(res$fit, seq(-7, 7, by = 1))   # draw these points on your paper
 ```
 
