@@ -11,5 +11,10 @@ Code and vignette for the BST 260 extra credit problem.
 \author{
 \strong{Maintainer}: Given Family \email{you@example.edu}
 
+Authors:
+\itemize{
+  \item Given Family \email{you@example.edu}
+}
+
 }
 \keyword{internal}

@@ -33,6 +33,8 @@ knitr::kable(dat[, c("x", "y1")])   # the 30 (x, y) pairs to plot by hand
 
 ## 3. Data entry
 
+I choose option B, and I used the Claude Sonnet 5.5 with the prompt: "This is a photo of graph paper. The x axis has 1 cm per unit and the y axis has 1 cm per unit; the grid lines are 1 mm. For each of these 30 x values: from -7.5 to 7 with the step size of 0.5, read the y coordinate of the plotted point to the nearest 0.1 and return a CSV call ai.csv with columns x and y. If a point is missing or ambiguous, put NA".
+
 ```{r import}
 ## Option A: typed by hand from your paper
 ## paper <- read.csv(system.file("extdata", "typed.csv", package = "ecquad"))
@@ -45,15 +47,22 @@ compare_datasets(data.frame(x = dat$x, y = dat$y1), paper)
 ## 4. Fit
 
 ```{r fit}
-res <- fit_quad(transform(ai, y1 = y), "y1", beta)
+res <- fit_quad(transform(paper, y1 = y), "y1", beta)
 knitr::kable(res$table, digits = 3)
 res$sigma_hat
+
+d <- paper$y - dat$y1 # bias
+mean(d); sd(d)                         
+
+res0 <- fit_quad(dat, "y1", beta)      #ground truth
+knitr::kable(res0$table, digits = 3)
+res0$sigma_hat
 ```
 
 ## 5. Overlay
 
 ```{r overlay}
-plot_overlay(transform(ai, y1 = y), res$fit, beta)
+plot_overlay(transform(paper, y1 = y), res$fit, beta)
 curve_table(res$fit, seq(-7, 7, by = 1))   # draw these points on your paper
 ```
 
@@ -66,3 +75,10 @@ knitr::kable(mc_check(beta, x, sigma, nrep = 1000), digits = 3)
 ## 7. Reflection
 
 Write 150-300 words (see the assignment).
+
+
+I simulated 30 points from $y = 2 - 0.8x + 0.2x^2$ with $\sigma = 2.05$, plotted them by hand, and had an AI transcribe the photo into `ai.csv`. Fitting the original R data gave estimates of $1.832$, $-0.790$ and $0.233$, against true values of $2$, $-0.8$ and $0.2$. All three 95% confidence intervals covered the truth, and the estimated residual SD was $1.95$ (true $2.05$).
+
+The transcription was not exact: every value differed from the original by more than 0.05, with a maximum error of 0.3 and an RMSE of 0.24. The errors were mostly a constant upward shift (mean $0.23$, SD $0.07$), which the intercept absorbs. This explains why $b_0$ moved from $1.832$ to $2.075$ while $b_1$ ($-0.802$) and $b_2$ ($0.232$) barely changed, and why the standard errors and the residual SD ($1.96$) were essentially unchanged. That $b_0$ moved closer to the true value is luck: the bias happened to offset the sampling error.
+
+The transcription error is small relative to the noise: its mean square (about 0.06) is only 1.4% of $\sigma^2$ (about 4.2), so the random error in the data matters far more than the drawing. The Monte Carlo check agrees with the usual interpretation of standard errors: over 1000 repeats, the empirical SDs of the estimates (0.556, 0.085, 0.023) matched the mean reported SEs (0.560, 0.087, 0.022), with coverage of 0.95 to 0.96. A standard error describes variation across repeated experiments, not the error of one fit.
