@@ -15,7 +15,7 @@ By the end you should be able to:
 
 ## Logistics
 
-Work alone; your own coefficients, seed, and paper make the work yours.  Use [mmdd] (the month and day of your birthday)
+Work alone. your own coefficients, seed, and paper make the work yours.  Use [mmdd] (the month and day of your birthday)
 as random seed.  For the error standard deviation (sigma), use 2.[nn] where [nn] is the month of your birth (e.g.,
 2.05 for May, 2.11 for November).
 
