@@ -35,6 +35,8 @@ knitr::kable(dat[, c("x", "y1")])   # the 30 (x, y) pairs to plot by hand
 
 I choose option B, and I used the Claude Sonnet 5.5 with the prompt: "This is a photo of graph paper. The x axis has 1 cm per unit and the y axis has 1 cm per unit; the grid lines are 1 mm. For each of these 30 x values: from -7.5 to 7 with the step size of 0.5, read the y coordinate of the plotted point to the nearest 0.1 and return a CSV call ai.csv with columns x and y. If a point is missing or ambiguous, put NA".
 
+The resulting csv file is stored in inst/extdata/ai.csv. The point sketch is stored in inst/extdata/photo.JPG, and I fit the points with my hand-drawing curve stored in inst/extdata/curve_by_hand.JPG.
+
 ```{r import}
 ## Option A: typed by hand from your paper
 ## paper <- read.csv(system.file("extdata", "typed.csv", package = "ecquad"))
